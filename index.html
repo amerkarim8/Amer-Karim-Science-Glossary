@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · معجم المصطلحات</title>
+<meta name="description" content="معجم ثنائي اللغة لمصطلحات الفيزياء والكيمياء والرياضيات في منهج الثانوية، بالبحث بالعربي أو الإنجليزي.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4448; --dim:#7f858a; --teal:#2f8f8a; --plum:#8a5a8f; --line:rgba(160,175,175,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #dcf0ee 0%, rgba(220,240,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f2e6f4 0%, rgba(242,230,244,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f8f8 0%, rgba(243,248,248,0) 65%),
+      linear-gradient(180deg, #fcfefe 0%, #f8faf9 52%, #fbf7fb 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--teal); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,150,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=search], select {
+    font-family:inherit; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:14px;
+    padding:10px 14px;
+  }
+  input[type=search] { width:100%; max-width:420px; }
+  input[type=search]:focus, select:focus { outline:2px solid rgba(47,143,138,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5555; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--teal); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:inherit; font-size:15px; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  .term { border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin:10px 0; background:rgba(255,255,255,.7); }
+  .term .top { display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; }
+  .term .en { direction:ltr; font-family:"Cascadia Mono", Consolas, monospace; font-size:15px; color:var(--teal); }
+  .term .ar { font-size:17px; font-weight:600; }
+  .term .tag { font-size:12px; color:var(--dim); border:1px solid var(--line); border-radius:10px; padding:1px 9px; }
+  .term .def { margin-top:6px; font-size:14px; color:#4c5250; }
+  button {
+    font-family:inherit; font-size:13.5px; color:var(--ink); cursor:pointer;
+    background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:12px; padding:7px 15px;
+  }
+  button:hover { border-color:rgba(47,143,138,.5); }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· معجم المصطلحات</span></h1>
+  <p class="sub">مصطلحات الفيزياء والكيمياء والرياضيات في المنهج، بالعربي والإنجليزي، ومعاها تعريف قصير. ابحث بأي من اللغتين.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. البحث</h2>
+    <p class="hint">اكتب كلمة إنجليزية أو عربية، أو جزء من التعريف.</p>
+    <div class="row">
+      <input type="search" id="q" placeholder="momentum أو الزخم">
+      <select id="subject">
+        <option value="all">كل المواد</option>
+        <option value="physics">فيزياء</option>
+        <option value="chemistry">كيمياء</option>
+        <option value="maths">رياضيات</option>
+      </select>
+      <button type="button" id="clear">امسح</button>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">عدد النتائج</div><div class="v" id="countOut">-</div></div>
+      <div class="cell"><div class="k">إجمالي المصطلحات</div><div class="v" id="totalOut">-</div></div>
+      <div class="cell"><div class="k">التوزيع</div><div class="v ar" id="splitOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. مصطلح للاختيار</h2>
+    <p class="hint">زر بيختار مصطلح من المعجم، وكل ضغطة بتغيّر الاختيار.</p>
+    <div class="row">
+      <button type="button" id="pickBtn">اختار مصطلح</button>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">المصطلح</div><div class="v" id="pickEnOut">-</div></div>
+      <div class="cell"><div class="k">بالعربي</div><div class="v ar" id="pickArOut">-</div></div>
+      <div class="cell"><div class="k">التعريف</div><div class="v ar" id="pickDefOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. النتائج</h2>
+    <div id="list"></div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل البيانات من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var seed = 1;
+
+  function render() {
+    var q = $('q').value, subject = $('subject').value;
+    try {
+      var hits = Glossary.search(q, subject);
+      var c = Glossary.counts();
+      $('countOut').textContent = String(hits.length);
+      $('totalOut').textContent = String(c.total);
+      $('splitOut').textContent = 'فيزياء ' + c.physics + ' · كيمياء ' + c.chemistry + ' · رياضيات ' + c.maths;
+      var list = $('list');
+      list.innerHTML = '';
+      if (hits.length === 0) {
+        $('msg3').textContent = 'مفيش مصطلح مطابق. جرّب كلمة أقصر أو غيّر المادة.';
+        $('msg3').className = 'msg bad';
+        return;
+      }
+      $('msg3').textContent = 'بنعرض ' + hits.length + ' مصطلح.';
+      $('msg3').className = 'msg good';
+      hits.slice(0, 60).forEach(function (t) {
+        var box = document.createElement('div');
+        box.className = 'term';
+        var top = document.createElement('div');
+        top.className = 'top';
+        var en = document.createElement('span'); en.className = 'en'; en.textContent = t.en;
+        var ar = document.createElement('span'); ar.className = 'ar'; ar.textContent = t.ar;
+        var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = Glossary.SUBJECTS[t.subject];
+        top.appendChild(en); top.appendChild(ar); top.appendChild(tag);
+        var def = document.createElement('div'); def.className = 'def'; def.textContent = t.def;
+        box.appendChild(top); box.appendChild(def);
+        list.appendChild(box);
+      });
+    } catch (e) {
+      $('msg3').textContent = e.message;
+      $('msg3').className = 'msg bad';
+    }
+  }
+
+  function pickTerm() {
+    seed = seed * 7 + 3;
+    var t = Glossary.pick(seed);
+    $('pickEnOut').textContent = t.en;
+    $('pickArOut').textContent = t.ar;
+    $('pickDefOut').textContent = t.def;
+    $('msg2').textContent = 'مصطلح من ' + Glossary.SUBJECTS[t.subject] + '.';
+    $('msg2').className = 'msg good';
+  }
+
+  $('q').addEventListener('input', render);
+  $('subject').addEventListener('change', render);
+  $('clear').addEventListener('click', function () { $('q').value = ''; $('subject').value = 'all'; render(); });
+  $('pickBtn').addEventListener('click', pickTerm);
+  render();
+})();
+</script>
+</body>
+</html>
