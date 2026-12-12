@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-science-glossary",
+  "version": "1.0.0",
+  "description": "A bilingual glossary in Arabic and English of the physics, chemistry and maths terms in the Thanawiya syllabus, searchable by either language",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["glossary", "terminology", "physics", "chemistry", "maths", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
